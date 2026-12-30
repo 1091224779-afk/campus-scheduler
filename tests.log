@@ -1,0 +1,16 @@
+test_capacity (test_engine.ScheduleTests.test_capacity) ... ok
+test_conflict (test_engine.ScheduleTests.test_conflict) ... ok
+test_consistency (test_engine.ScheduleTests.test_consistency) ... ok
+test_credit_range (test_engine.ScheduleTests.test_credit_range) ... ok
+test_duplicate (test_engine.ScheduleTests.test_duplicate) ... ok
+test_exact (test_engine.ScheduleTests.test_exact) ... ok
+test_expression (test_engine.ScheduleTests.test_expression) ... ok
+test_invalid_slot (test_engine.ScheduleTests.test_invalid_slot) ... ok
+test_limit (test_engine.ScheduleTests.test_limit) ... ok
+test_oracle (test_engine.ScheduleTests.test_oracle) ... ok
+test_repeat_time (test_engine.ScheduleTests.test_repeat_time) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.026s
+
+OK

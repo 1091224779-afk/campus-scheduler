@@ -1,0 +1,272 @@
+[] 0 68 [(-52, 4, -16)] PASS
+[] 2 68 [(-49, 4, -16)] PASS
+[] 6 68 [(-45, 4, -16)] PASS
+[33] 0 0 [] PASS
+[33] 2 0 [] PASS
+[33] 6 0 [] PASS
+[11, 41] 0 11 [(-49, 4, -16)] PASS
+[11, 41] 2 11 [(-47, 4, -16)] PASS
+[11, 41] 6 11 [(-43, 4, -16)] PASS
+[22, 32] 0 0 [] PASS
+[22, 32] 2 0 [] PASS
+[22, 32] 6 0 [] PASS
+[54] 0 39 [(-52, 4, -16)] PASS
+[54] 2 39 [(-48, 4, -16)] PASS
+[54] 6 39 [(-43, 4, -16)] PASS
+{
+  "plans": [
+    {
+      "score": 49,
+      "credits": 16,
+      "days": 4,
+      "rows": [
+        {
+          "name": "数据结构",
+          "teacher": "李老师",
+          "room": "理科楼 205",
+          "credits": 4,
+          "weight": 8,
+          "required": true,
+          "slots": [
+            22,
+            42
+          ]
+        },
+        {
+          "name": "计算机网络",
+          "teacher": "吴老师",
+          "room": "信工楼 103",
+          "credits": 3,
+          "weight": 8,
+          "required": true,
+          "slots": [
+            23,
+            52
+          ]
+        },
+        {
+          "name": "开源软件基础",
+          "teacher": "周老师",
+          "room": "实验楼 406",
+          "credits": 2,
+          "weight": 10,
+          "required": true,
+          "slots": [
+            33
+          ]
+        },
+        {
+          "name": "大学英语",
+          "teacher": "刘老师",
+          "room": "文科楼 105",
+          "credits": 2,
+          "weight": 7,
+          "required": true,
+          "slots": [
+            41
+          ]
+        },
+        {
+          "name": "羽毛球",
+          "teacher": "杨老师",
+          "room": "体育馆",
+          "credits": 1,
+          "weight": 6,
+          "required": false,
+          "slots": [
+            54
+          ]
+        },
+        {
+          "name": "摄影基础",
+          "teacher": "杨老师",
+          "room": "艺术楼 101",
+          "credits": 2,
+          "weight": 5,
+          "required": false,
+          "slots": [
+            43
+          ]
+        },
+        {
+          "name": "心理学",
+          "teacher": "苏老师",
+          "room": "文科楼 401",
+          "credits": 2,
+          "weight": 7,
+          "required": false,
+          "slots": [
+            24
+          ]
+        }
+      ]
+    },
+    {
+      "score": 48,
+      "credits": 16,
+      "days": 4,
+      "rows": [
+        {
+          "name": "数据结构",
+          "teacher": "陈老师",
+          "room": "理科楼 301",
+          "credits": 4,
+          "weight": 9,
+          "required": true,
+          "slots": [
+            11,
+            32
+          ]
+        },
+        {
+          "name": "计算机网络",
+          "teacher": "赵老师",
+          "room": "信工楼 202",
+          "credits": 3,
+          "weight": 9,
+          "required": true,
+          "slots": [
+            12,
+            43
+          ]
+        },
+        {
+          "name": "开源软件基础",
+          "teacher": "周老师",
+          "room": "实验楼 406",
+          "credits": 2,
+          "weight": 10,
+          "required": true,
+          "slots": [
+            33
+          ]
+        },
+        {
+          "name": "大学英语",
+          "teacher": "王老师",
+          "room": "文科楼 302",
+          "credits": 2,
+          "weight": 7,
+          "required": true,
+          "slots": [
+            21
+          ]
+        },
+        {
+          "name": "人工智能",
+          "teacher": "胡老师",
+          "room": "理科楼 201",
+          "credits": 3,
+          "weight": 10,
+          "required": false,
+          "slots": [
+            22,
+            34
+          ]
+        },
+        {
+          "name": "心理学",
+          "teacher": "苏老师",
+          "room": "文科楼 401",
+          "credits": 2,
+          "weight": 7,
+          "required": false,
+          "slots": [
+            24
+          ]
+        }
+      ]
+    },
+    {
+      "score": 48,
+      "credits": 16,
+      "days": 4,
+      "rows": [
+        {
+          "name": "数据结构",
+          "teacher": "陈老师",
+          "room": "理科楼 301",
+          "credits": 4,
+          "weight": 9,
+          "required": true,
+          "slots": [
+            11,
+            32
+          ]
+        },
+        {
+          "name": "计算机网络",
+          "teacher": "赵老师",
+          "room": "信工楼 202",
+          "credits": 3,
+          "weight": 9,
+          "required": true,
+          "slots": [
+            12,
+            43
+          ]
+        },
+        {
+          "name": "开源软件基础",
+          "teacher": "周老师",
+          "room": "实验楼 406",
+          "credits": 2,
+          "weight": 10,
+          "required": true,
+          "slots": [
+            33
+          ]
+        },
+        {
+          "name": "大学英语",
+          "teacher": "刘老师",
+          "room": "文科楼 105",
+          "credits": 2,
+          "weight": 7,
+          "required": true,
+          "slots": [
+            41
+          ]
+        },
+        {
+          "name": "人工智能",
+          "teacher": "胡老师",
+          "room": "理科楼 201",
+          "credits": 3,
+          "weight": 10,
+          "required": false,
+          "slots": [
+            22,
+            34
+          ]
+        },
+        {
+          "name": "心理学",
+          "teacher": "苏老师",
+          "room": "文科楼 401",
+          "credits": 2,
+          "weight": 7,
+          "required": false,
+          "slots": [
+            24
+          ]
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "nodes": 346,
+    "feasible": 68,
+    "time": 53,
+    "load": 20,
+    "credit": 71
+  },
+  "notes": [
+    "摄影基础与计算机网络在周四第3大节冲突",
+    "数学建模与计算机网络在周一第2大节冲突",
+    "人工智能与数据结构在周二第2大节冲突",
+    "部分分支超过学分上限或剩余学分不足，请核对学分区间",
+    "部分分支超过每日课次上限"
+  ],
+  "count": 9
+}
