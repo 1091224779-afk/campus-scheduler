@@ -21,3 +21,4 @@ python -X utf8 experiment.py
 engine.py 负责 AST 分析、模型 qwerty 和搜索。app.py 提供本地服务，index.html 展示课表。test_engine.py 包含直接枚举基线，experiment.py 对照 15 组参数。tests.log、results.txt 是实际运行记录。结果前三列为禁排时段、扣分、可行数，元组为负得分、天数、负学分。日志末尾为默认完整结果。
 
 课程库上限 6000 字符、24 门、30 万种原始组合。适用于个人固定周课表，不涉及跨周、容量或多人抢课。仅在本机运行。
+补充实验：运行 python sensitivity.py，对照 4 个学分区间与 5 个每日课次上限，共 20 组，输出 sensitivity.csv。
