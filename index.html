@@ -1,0 +1,52 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>课序 · 大学生智能选课与排课优化系统</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:#192f47;font:15px/1.55 "Microsoft Yahei",sans-serif}header{background:#112e46;color:white;padding:18px 5%;display:flex;align-items:center;gap:22px}header b{font-size:24px;letter-spacing:4px}header span{border-left:1px solid #698297;padding-left:22px}main{max-width:1420px;margin:28px auto;display:grid;grid-template-columns:292px 1fr;gap:22px;padding:0 3%}section,aside{background:white;padding:22px;border:1px solid #dae4eb;border-radius:15px;min-width:0}h2{font-size:19px;margin:0 0 14px}small,p{color:#53697a;font-size:13px}button,input,textarea{font:inherit;color:inherit;border:1px solid #cedbe3;background:white;border-radius:7px;padding:8px}button{cursor:pointer}button:hover{border-color:#008573}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}input{display:block;width:100%;margin-top:5px}label{font-size:13px}.active,#run{background:#00776a;color:white;border-color:#00776a}#run{width:100%;margin:16px 0;font-weight:bold;padding:12px}#blocks{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;text-align:center}#blocks button{font-size:13px;padding:6px}#blocks .off{background:#ffe6d8;color:#982e12}#tabs,.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row{justify-content:space-between}#stats{margin:16px 0;color:#00776a;font-weight:bold}table{width:100%;table-layout:fixed;border-spacing:5px}th{font-size:13px;color:#53697a;font-weight:normal}td{border-radius:7px;background:#f5f8fa;height:82px;padding:7px;font-size:13px;overflow-wrap:anywhere}td small{display:block;font-size:12px}.required{background:#e0eefb;border-left:3px solid #5286cb}.free{background:#dcf3e9;border-left:3px solid #299677}.ban{background:#ffede1;text-align:center}summary{cursor:pointer;font-weight:bold}details{margin-top:14px}textarea{width:100%;height:310px;font:14px/1.7 Consolas,monospace;white-space:pre}#editor{grid-column:1/-1;margin:0}#error{color:#ad4216} @media(max-width:900px){main{grid-template-columns:1fr}section{overflow:auto}table{min-width:650px}}@media print{header,aside,button,details,#editor{display:none}main{display:block}td{border:1px solid #bbb}}
+</style>
+<header><b>课序</b><span>大学生智能选课与排课优化系统</span></header>
+<main><aside><h2>选课条件</h2><div class="grid">
+<label>最低学分<input id="low" type="number" value="14"></label><label>最高学分<input id="high" type="number" value="16"></label>
+<label>每日最多大节<input id="daily" type="number" value="3"></label><label>每次早课扣分<input id="penalty" type="number" value="2"></label></div>
+<h2 style="margin-top:22px">禁排时间</h2><p>点击大节编号，标记无法上课的时间。</p><div id="blocks"></div>
+<button id="run">生成最优课表</button><div class="row"><button id="edit">编辑课程库</button><button id="reset">恢复示例</button></div>
+<p>按偏好总分减早课扣分排序。同分时优先上课天数少、学分高的方案。</p></aside>
+<section><div class="row"><h2>我的周课表</h2><div id="tabs"></div></div><div id="error" role="alert"></div><div id="stats"></div><table id="week"></table>
+<div class="row"><small>蓝色 · 必修　绿色 · 选修　橙色 · 禁排</small><div><button id="save">导出 CSV</button> <button onclick="print()">打印</button></div></div>
+<details id="diag"><summary>搜索统计与冲突示例</summary><p id="log"></p></details></section>
+<section id="editor"><details id="library"><summary>课程库与规则检查</summary><p>每行一个 course(课程名,教师,教室,学分,偏好分,是否必修,时段)。同名即平行班。偏好分 0 至 10，True 为必修，False 为选修。11,32 表示周一第 1 大节和周三第 2 大节。使用英文引号和标点。刷新页面将恢复示例。</p><textarea id="source" spellcheck="false"></textarea><button id="apply">检查规则并重新排课</button></details></section></main>
+<script>
+const $=id=>document.getElementById(id),days=[...'一二三四五'],ban=new Set()
+let result,plan,example,version=0
+function clearPlan(){version++;plan=null;for(let id of ['week','tabs','log','stats','error'])$(id).replaceChildren();$('save').disabled=true;$('stats').textContent='条件已更改，请重新生成'}
+for(let day of days){let h=document.createElement('small');h.textContent='周'+day;$('blocks').append(h)}
+for(let i=1;i<=5;i++)for(let d=1;d<=5;d++){
+ let b=document.createElement('button'),t=10*d+i;b.textContent=i;b.onclick=()=>{ban.has(t)?ban.delete(t):ban.add(t);b.classList.toggle('off');clearPlan()};$('blocks').append(b)}
+function show(k){
+ plan=result.plans[k];$('save').disabled=false
+ Array.from($('tabs').children).forEach((b,i)=>b.classList.toggle('active',i===k))
+ $('stats').textContent=plan.credits+' 学分　 /　'+plan.score+' 分　 /　每周 '+plan.days+' 天　 /　共 '+result.stats.feasible+' 套可行方案'
+ let w=$('week');w.replaceChildren();let h=w.insertRow()
+ for(let s of ['大节',...days.map(d=>'周'+d)]){let th=document.createElement('th');th.textContent=s;h.append(th)}h.firstChild.style.width='48px'
+ for(let i=1;i<=5;i++){let r=w.insertRow();let th=document.createElement('th');th.textContent='0'+i;r.append(th)
+ for(let d=1;d<=5;d++){let t=d*10+i,c=plan.rows.find(x=>x.slots.includes(t)),td=r.insertCell()
+ if(c){td.className=c.required?'required':'free';td.textContent=c.name;for(let s of [c.teacher,c.room]){let sub=document.createElement('small');sub.textContent=s;td.append(sub)}}
+ else if(ban.has(t)){td.className='ban';td.textContent='禁排'}}}}
+async function run(){
+ clearPlan();let v=version;$('stats').textContent='正在搜索…'
+ let data={source:$('source').value,blocked:[...ban]};for(let id of ['low','high','daily','penalty'])data[id]=$(id).valueAsNumber
+ try{let r=await fetch('/solve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});let res=await r.json();if(v!==version)return;result=res
+ $('stats').textContent='';if(result.error)throw Error(result.error)
+ let s=result.stats;$('log').innerText=['课程 '+result.count+' 门，访问 '+s.nodes+' 个节点。时间冲突 '+s.time+' 次，每日超限 '+s.load+' 次，学分剪枝 '+s.credit+' 次。',...result.notes].join('\n')
+ $('diag').open=!s.feasible
+ if(!s.feasible)throw Error('没有可行课表。请检查下方被排除的分支，尝试放宽条件。')
+ result.plans.forEach((_,i)=>{let b=document.createElement('button');b.textContent='方案 '+(i+1);b.onclick=()=>show(i);$('tabs').append(b)});show(0)
+ }catch(e){if(v===version){$('stats').textContent='';$('error').textContent=e.message}}}
+$('save').onclick=()=>{if(!plan)return;let rows=[['课程','教师','教室','学分','性质','时段'],...plan.rows.map(c=>[c.name,c.teacher,c.room,c.credits,c.required?'必修':'选修',c.slots.map(t=>'周'+days[Math.floor(t/10)-1]+'第'+t%10+'大节').join('、')])]
+let csv=rows.map(r=>r.map(x=>'"'+String(x).replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n')
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv]));a.download='我的课表.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('edit').onclick=()=>{$('library').open=true;$('source').focus()}
+document.querySelectorAll('input,textarea').forEach(x=>x.oninput=clearPlan)
+$('apply').onclick=$('run').onclick=()=>{scrollTo(0,0);run()}
+$('reset').onclick=()=>location.reload()
+fetch('/example').then(r=>r.text()).then(s=>{$('source').value=s;run()})
+</script></html>
